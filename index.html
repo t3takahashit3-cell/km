@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企業別カスタマーハラスメント対応マニュアル作成アプリ　「KOTOSHORO]</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        h2 {
+            font-size: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            font-size: 17px;
+            color: #2c5282;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            background: #ebf8ff;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-sub-group {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .description {
+            font-size: 14px;
+            color: #4a5568;
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+            height: 150px;
+        }
+        .radio-group, .checkbox-group {
+            margin-bottom: 10px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+            margin-right: 15px;
+            margin-bottom: 8px;
+        }
+        .radio-group input, .checkbox-group input {
+            margin-right: 8px;
+        }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #1a4975;
+        }
+        button:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+        .btn-prev {
+            background-color: #718096;
+        }
+        .btn-prev:hover {
+            background-color: #4a5568;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #edf2f7;
+        }
+        .case-list {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+            background: #fff;
+            margin-bottom: 20px;
+        }
+        .case-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .case-item:last-child {
+            border-bottom: none;
+        }
+        #result-text {
+            width: 100%;
+            height: 500px;
+            font-family: monospace;
+            font-size: 14px;
+            padding: 15px;
+            background: #2d3748;
+            color: #fff;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>カスタマーハラスメント対応マニュアル作成「KOTOSHIRO]</h1>
+
+    <div class="step active" id="step-1">
+        <h2>質問１：貴社の業種を教えてください</h2>
+        <div class="form-group radio-group">
+            <div><label><input type="radio" name="industry" value="hospital" checked> 病院</label></div>
+            <div><label><input type="radio" name="industry" value="nursing"> 高齢者介護施設</label></div>
+            <div><label><input type="radio" name="industry" value="manufacturing"> 製造業</label></div>
+            <div><label><input type="radio" name="industry" value="restaurant"> 飲食店</label></div>
+            <div><label><input type="radio" name="industry" value="support"> 障害者就労支援事業所</label></div>
+            <div><label><input type="radio" name="industry" value="construction"> 建設業</label></div>
+            <div><label><input type="radio" name="industry" value="car_sales"> 自動車販売業</label></div>
+            <div><label><input type="radio" name="industry" value="city_office"> 市役所</label></div>
+        </div>
+        <div class="btn-container">
+            <div></div>
+            <button onclick="nextStep(1)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-2">
+        <h2>質問２：組織としての基本方針を作成します</h2>
+        <div class="description">
+            企業がカスタマーハラスメントに対してどのような姿勢で向き合い、どのような価値観・判断基準をもって対応するかを明確に示すための指針です。
+        </div>
+        <p>主に取引を行う対象を選んでください。基本方針の冒頭に示されます。</p>
+        <div class="form-group radio-group">
+            <div><label><input type="radio" name="policy_type" value="custom" checked onclick="togglePolicyInput()"> ①基本方針を入力する（自由記述）</label></div>
+            <div><label><input type="radio" name="policy_type" value="general" onclick="togglePolicyInput()"> ②一般的なものを使用する</label></div>
+        </div>
+
+        <div id="policy-custom-area" class="form-group">
+            <label>基本方針を入力してください（字数無制限）：</label>
+            <textarea id="custom_policy_text" placeholder="貴社の基本方針を記入してください。"></textarea>
+        </div>
+
+        <div id="policy-general-area" class="form-group" style="display:none;">
+            <div class="description" style="background:#fff; border:1px solid var(--border-color);">
+                「私たちは<strong>【主語】</strong>に対して真摯に対応し、信頼や期待に応えることで、より高い満足を提供することを心掛けます。<br>
+                一方で、<strong>【主語】</strong>からの常識の範囲を超えた要求や言動の中には、従業員の人格を否定する言動、暴力等の従業員の尊厳を傷つけるものもあり、これらの行為は職場環境の悪化を招く、ゆゆしき問題です。<br>
+                わたしたちは、従業員の人権を尊重するため、これらの要求や言動に対しては、<strong>【主語】</strong>に対し、誠意をもって対応しつつも、毅然とした態度で対応します。<br>
+                もし、<strong>【主語】</strong>からこれらの行為を受けた際は、従業員が上長等に報告・相談することを推奨しており、相談があった際は組織的に対応します。」
+            </div>
+            <label>上記の【主語】部分を選んでください：</label>
+            <div class="radio-group">
+                <div><label><input type="radio" name="subject_type" value="お客様" checked onclick="toggleSubjectInput()"> お客様</label></div>
+                <div><label><input type="radio" name="subject_type" value="すべての取引先" onclick="toggleSubjectInput()"> すべての取引先</label></div>
+                <div><label><input type="radio" name="subject_type" value="患者" onclick="toggleSubjectInput()"> 患者</label></div>
+                <div><label><input type="radio" name="subject_type" value="利用者" onclick="toggleSubjectInput()"> 利用者</label></div>
+                <div><label><input type="radio" name="subject_type" value="free" onclick="toggleSubjectInput()"> 自由記述</label></div>
+            </div>
+            <div id="subject-free-area" style="display:none; margin-top:10px;">
+                <input type="text" id="free_subject_text" placeholder="主語を入力してください（例：市民、来客など）">
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(2)">戻る</button>
+            <button onclick="nextStep(2)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-3">
+        <h2>質問３：このマニュアルの適用範囲を教えてください（複数選択可）</h2>
+        <div class="form-group checkbox-group">
+            <div><label><input type="checkbox" name="scope" value="全社員" checked> 全社員</label></div>
+            <div><label><input type="checkbox" name="scope" value="正規職員"> 正規職員</label></div>
+            <div><label><input type="checkbox" name="scope" value="パート、アルバイト"> パート、アルバイト</label></div>
+            <div><label><input type="checkbox" name="scope" value="派遣"> 派遣</label></div>
+            <div><label><input type="checkbox" name="scope" value="業務委託"> 業務委託</label></div>
+            <div><label><input type="checkbox" name="scope" value="free" id="scope_free_check" onclick="toggleScopeFree()"> その他（自由記述）</label></div>
+            <div id="scope-free-area" style="display:none; margin-top:10px;">
+                <input type="text" id="free_scope_text" placeholder="適用範囲を入力してください">
+            </div>
+        </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(3)">戻る</button>
+            <button onclick="nextStep(3)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-4">
+        <h2>質問４：該当するカスタマーハラスメント事例の選択（全６類型）</h2>
+        <p id="type-navigation-indicator" style="font-weight:bold; color:var(--primary-color);"></p>
+        
+        <h3 id="current-type-title"></h3>
+        <div class="case-list" id="case-selector-container">
+            </div>
+
+        <div class="form-group">
+            <label>独自に追加したい事例（自由記述・最大5つ）：</label>
+            <input type="text" class="free-case-input" data-index="0" placeholder="自由記述事例 1" style="margin-bottom:8px;">
+            <input type="text" class="free-case-input" data-index="1" placeholder="自由記述事例 2" style="margin-bottom:8px;">
+            <input type="text" class="free-case-input" data-index="2" placeholder="自由記述事例 3" style="margin-bottom:8px;">
+            <input type="text" class="free-case-input" data-index="3" placeholder="自由記述事例 4" style="margin-bottom:8px;">
+            <input type="text" class="free-case-input" data-index="4" placeholder="自由記述事例 5">
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevTypeStep()">戻る</button>
+            <button onclick="nextTypeStep()">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-5">
+        <h2>質問５：カスハラと思われる行為が発生した際、まず最初に相談する先を教えてください</h2>
+        <div class="form-group radio-group">
+            <div><label><input type="radio" name="first_contact" value="直属の上司" checked onclick="toggleContactFree()"> 直属の上司</label></div>
+            <div><label><input type="radio" name="first_contact" value="人事部門" onclick="toggleContactFree()"> 人事部門</label></div>
+            <div><label><input type="radio" name="first_contact" value="社内相談窓口" onclick="toggleContactFree()"> 社内相談窓口</label></div>
+            <div><label><input type="radio" name="first_contact" value="社外契約相談窓口" onclick="toggleContactFree()"> 社外契約相談窓口</label></div>
+            <div><label><input type="radio" name="first_contact" value="free" onclick="toggleContactFree()"> その他（自由記述）</label></div>
+        </div>
+        <div id="contact-free-area" style="display:none; margin-top:10px;" class="form-group">
+            <input type="text" id="free_contact_text" placeholder="最初の相談先を入力してください">
+        </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(5)">戻る</button>
+            <button onclick="nextStep(5)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-6">
+        <h2>質問６：現場でカスハラが発生した際の、具体的な対応フローを設定してください</h2>
+        <p class="description">
+            実際に悪質な言動が発生した際、現場スタッフや組織がどのようなステップで動くべきか、マニュアルに明記するフローを作成します。
+        </p>
+        
+        <div class="form-group">
+            <label>【ステップ1：一次対応（現場スタッフ）】</label>
+            <p style="font-size: 14px; color: #555; margin: 0 0 8px 0;">行為を受けたり目撃した現場スタッフは、まず最初にどう行動しますか？（複数選択可）</p>
+            <div class="checkbox-group form-sub-group">
+                <div><label><input type="checkbox" name="flow_step1" value="事実関係（日時・相手の言動・要求）を正確にメモ・記録する" checked> 1. 事実関係（日時・相手の言動・要求）を正確にメモ・記録する</label></div>
+                <div><label><input type="checkbox" name="flow_step1" value="可能な限り複数名（同僚や先輩など）で対応を囲み、単独での孤立を防ぐ" checked> 2. 可能な限り複数名（同僚や先輩など）で対応を囲み、単独での孤立を防ぐ</label></div>
+                <div><label><input type="checkbox" name="flow_step1" value="会社の対応方針・境界線を毅然と伝え、安易な約束や謝罪は避ける" checked> 3. 会社の対応方針・境界線を毅然と伝え、安易な約束や謝罪は避ける</label></div>
+                <div><label><input type="checkbox" name="flow_step1" value="著しい暴言や即座の危機がある場合は、直ちにその場を離れて上司に報告する"> 4. 著しい暴言や即座の危機がある場合は、直ちにその場を離れて上司に報告する</label></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>【ステップ2：二次対応（管理者・組織）】</label>
+            <p style="font-size: 14px; color: #555; margin: 0 0 8px 0;">現場での解決が困難、または悪質化の兆候がある場合、管理職や組織はどう動きますか？（複数選択可）</p>
+            <div class="checkbox-group form-sub-group">
+                <div><label><input type="checkbox" name="flow_step2" value="ただちに対応者を管理職・責任者に交代する（組織対応への切り替え）" checked> 1. ただちに対応者を管理職・責任者に交代する（組織対応への切り替え）</label></div>
+                <div><label><input type="checkbox" name="flow_step2" value="別室への移動を促す、または電話を切り上げ、冷静になる時間（タイムアウト）を設ける" checked> 2. 別室への移動を促す、または電話を切り上げ、冷静になる時間を設ける</label></div>
+                <div><label><input type="checkbox" name="flow_step2" value="これ以上の対応が不可能な場合は、不当な要求を拒絶し、退去や通話終了を明確に通告する" checked> 3. これ以上の対応が不可能な場合は、不当な要求を拒絶し、退去や通話終了を明確に通告する</label></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>【ステップ3：重大事案への最終対応】</label>
+            <p style="font-size: 14px; color: #555; margin: 0 0 8px 0;">犯罪行為（暴力・脅迫・不退去）や、警告を無視して継続する悪質なケースへの方針を選んでください。</p>
+            <div class="form-sub-group">
+                <div style="margin-bottom: 12px;">
+                    <label style="font-weight: normal;">・レベル4（大声・威嚇・SNS投稿など）の警察等への対応：</label>
+                    <select id="level4_police">
+                        <option value="状況に応じて警察通報を視野に入れ、組織的な警告を行う">状況に応じて警察通報を視野に入れ、組織的な警告を行う</option>
+                        <option value="即座に警察へ通報・連携し、毅然とした態度を通知する">即座に警察へ通報・連携し、毅然とした態度を通知する</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight: normal;">・レベル5（暴力・脅迫・犯罪行為など）の警察等への対応：</label>
+                    <select id="level5_police">
+                        <option value="直ちに警察へ110番通報し、被害届の提出や法的措置を視野に徹底抗戦する">直ちに警察へ110番通報し、被害届の提出や法的措置を視野に徹底抗戦する</option>
+                        <option value="即座に警察と強固に連携し、顧問弁護士を通じて警告書の送付など法的措置をとる">即座に警察と強固に連携し、顧問弁護士を通じて警告書の送付など法的措置をとる</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(6)">戻る</button>
+            <button onclick="nextStep(6)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-7">
+        <h2>質問７：報告先について教えてください（複数選択可）</h2>
+        <div class="form-group checkbox-group">
+            <div><label><input type="checkbox" name="report_to" value="リーダー" checked> リーダー</label></div>
+            <div><label><input type="checkbox" name="report_to" value="課長"> 課長</label></div>
+            <div><label><input type="checkbox" name="report_to" value="エリアマネージャー"> エリアマネージャー</label></div>
+            <div><label><input type="checkbox" name="report_to" value="総務"> 総務</label></div>
+            <div><label><input type="checkbox" name="report_to" value="カスハラ対策室"> カスハラ対策室</label></div>
+            <div><label><input type="checkbox" name="report_to" value="外部窓口（弁護士含む）"> 外部窓口（弁護士含む）</label></div>
+            <div><label><input type="checkbox" name="report_to" value="free" id="report_free_check" onclick="toggleReportFree()"> その他（自由記述）</label></div>
+            <div id="report-free-area" style="display:none; margin-top:10px;">
+                <input type="text" id="free_report_text" placeholder="報告先を入力してください">
+            </div>
+        </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(7)">戻る</button>
+            <button onclick="nextStep(7)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-8">
+        <h2>質問８：本社・本部に報告する際、どのような基準で判断しますか（複数選択可）</h2>
+        <div class="form-group checkbox-group">
+            <div><label><input type="checkbox" name="report_criteria" value="訴訟手続きが必要となる" checked> 訴訟手続きが必要となる</label></div>
+            <div><label><input type="checkbox" name="report_criteria" value="行政への報告が必要となる"> 行政への報告が必要となる</label></div>
+            <div><label><input type="checkbox" name="report_criteria" value="自治体、地域、警察等との連携が必要となる"> 自治体、地域、警察等との連携が必要となる</label></div>
+            <div><label><input type="checkbox" name="report_criteria" value="free" id="criteria_free_check" onclick="toggleCriteriaFree()"> その他（自由記述）</label></div>
+            <div id="criteria-free-area" style="display:none; margin-top:10px;">
+                <input type="text" id="free_criteria_text" placeholder="判断基準を入力してください">
+            </div>
+        </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(8)">戻る</button>
+            <button onclick="nextStep(8)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-9">
+        <h2>質問９：初期対応において、どのような対応技法を推奨しますか？（複数選択可）</h2>
+        <div class="form-group checkbox-group">
+            <div><label><input type="checkbox" name="skills" value="傾聴" checked> <strong>傾聴：</strong>相手の主張に耳を傾け、事実と感情を整理する</label></div>
+            <div><label><input type="checkbox" name="skills" value="アサーション"> <strong>アサーション：</strong>お互いを尊重しながら適切な自己主張を行う</label></div>
+            <div><label><input type="checkbox" name="skills" value="DESC法"> <strong>DESC法：</strong>描写・表現・提案・選択肢を論理的に伝える</label></div>
+            <div><label><input type="checkbox" name="skills" value="NVC"> <strong>NVC：</strong>非暴力コミュニケーションを用いて客観的事実とニーズを伝える</label></div>
+            <div><label><input type="checkbox" name="skills" value="ブロークンレコード法"> <strong>ブロークンレコード法：</strong>壊れたレコードのように毅然と同じ対応方針を繰り返す</label></div>
+            <div><label><input type="checkbox" name="skills" value="タイムアウト"> <strong>タイムアウト：</strong>状況が膠着した際に一時的に席を外し、冷静になる時間を設ける</label></div>
+            <div><label><input type="checkbox" name="skills" value="境界設定"> <strong>境界設定：</strong>受け入れられる要求と不当な要求のラインを明確に引く</label></div>
+        </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(9)">戻る</button>
+            <button onclick="nextStep(9)">次へ</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-10">
+        <h2>質問１０：選んだ具体例のうち、実際の対応例としてマニュアルに掲載するケースを選択してください</h2>
+        <p>ここでチェックした事例について、詳細な対応方法がマニュアルに生成されます。</p>
+        <div class="case-list" id="selected-case-final-container">
+            </div>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep(10)">戻る</button>
+            <button onclick="generateManual()">マニュアルを生成する</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-result">
+        <h2>カスタマーハラスメント対応マニュアル（完成）</h2>
+        <p>以下のテキストをコピーして、テキストエディタやWord等に貼り付けてご利用ください。</p>
+        <textarea id="result-text" readonly></textarea>
+        <div class="btn-container">
+            <button class="btn-prev" onclick="prevStep('result')">修正する</button>
+            <button onclick="copyToClipboard()">テキストをコピー</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // 業界別全6類型×5事例データ
+    const caseData = {
+        hospital: {
+            name: "病院",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "治療方針について十分な説明をしても、納得せず繰り返し来院して説明を求める。",
+                    "自身の病状への不安から、同じ内容の電話を1日に何度も執拗にかけてくる。",
+                    "採血時の軽微な青あざに対し、毎日のように受付や窓口へ電話で抗議を続ける。",
+                    "退院基準を満たしているにもかかわらず、「まだ不安だ」と退院延期を毎日要求する。",
+                    "薬の副反応について正しい説明をしても信用せず、別の職員を呼んで同じ質問を繰り返す。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "待ち時間が長いことに腹を立て、受付スタッフに「バカ」などの暴言を大声で浴びせる。",
+                    "診断結果が思い通りでないと激昂し、医師に「医療ミスで訴えてやる」と脅迫する。",
+                    "他の患者がいるロビーで、「この看護師は手際が悪い」と事実無根の中傷を言いふらす。",
+                    "「納得のいく対応をしなければ、病院や職員の実名をネットに晒す」と脅す。",
+                    "看護師の処置に落ち度があったと言い張り、ナースステーション前で土下座を要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "特定の若手スタッフを気に入り、業務に関係のない連絡先交換やデートを執拗に誘う。",
+                    "診察や身体介助の際、医療上必要のない不適切な身体接触や卑猥な発言を行う。",
+                    "担当の医師や看護師に対し、交際ステータスや住所などのプライベートな情報を執拗に聞き出す。",
+                    "勤務時間を終えた特定の医療従事者を、病院の駐車場や最寄り駅で待ち伏せ・追跡する。",
+                    "医療従事者の容姿、年齢、性別について、治療とは関係のない侮蔑的な発言をする。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "診察順が前後したことに怒り、受付のカウンターを激しく叩いてスタッフを威嚇する。",
+                    "面会時間のルールを注意された際、スタッフに激しい剣幕で睨みつけ、大声で凄む。",
+                    "「俺は〇〇の幹部だ」「有力者を知っている」など、自身の社会的地位を背景に圧力をかける。",
+                    "処置を待つ間、高圧的な態度や命令口調でスタッフに対して無理な要求を突きつける。",
+                    "自らの要求を通すために、親族など複数人でナースステーションを取り囲んで大声を出す。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "医学的な必要性がないにもかかわらず、保険適用外の高額な検査や薬の処方を強く要求する。",
+                    "満床による個室への案内に対し、「病院の都合なのだから差額ベッド代は支払わない」と言い張る。",
+                    "通常数日かかる診断書の作成を、「今すぐその場で書いて渡せ」と理不尽に迫る。",
+                    "ナースコールの対応が数分遅れただけで、治療費の全額免除や金銭的な慰謝料を要求する。",
+                    "個人的にスタッフの対応が気に入らないという理由で、特定の職員の解雇や配置転換を要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "診察や説明が終わっても「納得がいかない」と診察室に居座り、退室を拒む。",
+                    "会計カウンターの前で大声で抗議を続け、別室への移動を促してもその場から動かない。",
+                    "苦情の電話で病院側が丁寧な説明を終えても話を切らせず、数時間にわたり職員を拘束する。",
+                    "夜間巡回中の看護師をベッド脇に呼び止め、私的な愚痴や世間話を延々と続けて帰さない。",
+                    "面会時間が終了しても、「納得できるまで説明しろ」と病室や廊下に夜遅くまで残る。"
+                ]}
+            ]
+        },
+        nursing: {
+            name: "高齢者介護施設",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "施設のケア方針を説明し同意を得ているにもかかわらず、毎日何度も電話をかけてきて同じ苦情や確認を繰り返す。",
+                    "職員のちょっとした言葉遣いや態度を問題視し、何日にもわたって毎日施設に足を運び、同じ説明と謝罪を執拗に求める。",
+                    "利用者の衣服の紛失（見間違いなどを含む）に対し、施設側の管理体制や犯人探しを求めて毎日のようにスタッフを問い詰める。",
+                    "退所や転所のルールが規定通りであると伝えても納得せず、毎回の面会時に同じ抗議を執拗に繰り返す。",
+                    "特定の介護職員の対応に不満を持ち、その職員がシフトに入るたびに呼び出しては過去のミスを繰り返し指摘する。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "他の利用者の対応でケアが少し遅れた際、「お前らは介護のプロ失格だ」「施設を潰してやる」などの暴言を大声で浴びせる。",
+                    "施設内での軽微な転倒事故に対し、適切な報告をしたにもかかわらず「虐待だ、警察に突き出すぞ」と執拗に脅迫する。",
+                    "他の家族や見学者もいる共有スペースで、「ここの職員は手際が悪く、利用者を放置している」と事実無根の中傷を言いふらす。",
+                    "「納得のいく対応をしなければ、施設名と職員の顔写真をSNSやネットの掲示板に晒して炎上させる」と脅す。",
+                    "職員の対応に落ち度があったと言い張り、他の利用者が見ている前で「誠意を見せるためにここで土下座しろ」と要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "入浴介助や排泄介助、リハビリの際、故意に職員の身体（手や腰など）を触ったり、卑猥な言葉をかけたりする。",
+                    "特定の若い介護職員を気に入り、業務に関係がないにもかかわらず連絡先（LINEなど）の交換やプライベートでのデートを執拗に誘う。",
+                    "担当のケアマネジャーや介護職員に対し、交際・結婚の有無や自宅の場所など、業務に一切関係のない私生活を根掘り葉掘り聞き出す。",
+                    "勤務時間を終えて帰宅しようとする特定の職員を、施設の駐車場や最寄り駅で待ち伏せしたり、後をつけたりする。",
+                    "職員の容姿、年齢、性別、国籍などについて、介護サービスとは関係のない差別的な発言や侮蔑的なからかいを行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "自分の希望通りの時間に面会ができないことに腹を立て、事務所の机を激しく叩いてスタッフを威嚇する。",
+                    "施設のルール（持ち込みの禁止事項など）を注意された際、職員を鋭い剣幕で睨みつけ、大声で怒鳴り散らして凄む。",
+                    "「俺は地元の有力者を知っている」「バックに怖い人間がいる」など、自身の背景をほのめかして特別なVIP待遇を迫る。",
+                    "職員に対して常に腕組みをし、上から目線の命令口調や極めて高圧的な態度で無理な要求を通そうとする。",
+                    "苦情を訴えるために、親族を一度に4〜5人呼び寄せ、面談室や受付で職員を取り囲むようにして大声で圧力をかける。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "施設で提供される標準的な食事やサービスに対し、「うちの親だけ特別なメニューを作れ」「付きっきりの担当をつけろ」と個別の過剰な対応を強く要求する。",
+                    "利用者自身の不注意による私物の破損（眼鏡の踏みつけなど）について、「施設側の見守り不足だ」として全額弁償を理不尽に要求する。",
+                    "規定の利用料金や加算の支払いに対し、「サービスが気に入らないから今回の分は支払わない」と不当な減額・免除を迫る。",
+                    "介護保険のルール上、施設職員が行うことができない医療行為や私的な雑用（家族の買い物代行など）を「融通を利かせろ」と強要する。",
+                    "「あの職員の顔が気に入らない」「態度が生意気だ」という主観的な理由だけで、特定の職員の解雇や担当からの即時交代を要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "面談室での苦情対応が終わっているにもかかわらず、「納得がいかない」と席を立たず、何時間も居座って職員の業務を妨げる。",
+                    "施設の玄関口やロビーで大声で抗議を続け、他の利用者や家族の迷惑になるため別室への移動を促しても、頑なにその場から動かない。",
+                    "施設に苦情の電話をかけ、丁寧な説明や謝罪を終えて話を切り上げようとしても話を切らせず、数時間にわたり電話口で職員を拘束する。",
+                    "面会時間が終了したため退室を促されても、「まだ話し足りない」「これだけは聞いてくれ」と居室や廊下に夜遅くまで残る。",
+                    "ナースコール（呼び出しボタン）を頻繁に鳴らし、駆けつけた職員を自分の部屋に留めて、介護とは関係のない愚痴や話を延々と続けて帰さない。"
+                ]}
+            ]
+        },
+        manufacturing: {
+            name: "製造業",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "製品の仕様について公式HPや取扱説明書通りの回答をしているにもかかわらず、納得せず毎日のように問い合わせを繰り返す。",
+                    "軽微な初期不良に対して交換対応を済ませた後も、「なぜ不良が起きたのか」の進捗報告を求めて毎日執拗に電話をかけてくる。",
+                    "取引先の担当者が、発注内容の変更がないにもかかわらず、確認と称して1日に何度も同じ内容のメールや電話を執拗に送ってくる。",
+                    "すでに製造終了（廃盤）となり在庫もない製品について、「どこかにあるはずだ」と何度も執拗に再捜捜や再生産を要求する。",
+                    "お客様相談室の特定のオペレーターを指名し、過去に解決済みのトラブルを持ち出しては何度も同じ非難を繰り返す。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "製品の使い方を誤って破損したにもかかわらず、「欠陥品を売りつけやがって」「無能」などの暴言を大声で浴びせる。",
+                    "トラブル発生時、営業担当者に対して「今後の取引をすべて白紙にするぞ」「会社を潰してやる」と過度に脅迫する。",
+                    "ネット上の掲示板やSNSに、「このメーカーの製品はすべて不良品で、対応も最悪だ」と事実無根の中傷を書き込む。",
+                    "「納得のいく対応をしなければ、不具合の動画や担当者の実名をネットに晒して炎上させる」と会社を脅す。",
+                    "自社に非がないケース（仕様通りの動作など）であるにもかかわらず、誠意を見せる証拠として担当者に土下座を要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "お客様相談室の女性オペレーターの声や対応を気に入り、製品とは関係のない個人的な連絡先や世間話を執拗に求める。",
+                    "取引先の担当者が、自社の営業担当者に対して業務時間外の個人的な飲み会やデートを断りにくい立場で執拗に誘う。",
+                    "修理や設置のために自宅を訪問したカスタマーエンジニアに対し、交際ステータスや家族構成などを根掘り葉掘り聞き出す。",
+                    "トラブル対応にあたった特定の現場責任者や担当者の自宅住所、個人のSNSアカウントをしつこく特定しようとする。",
+                    "自社の技術者や工場スタッフに対し、「学歴がないから現場仕事なんだ」といった業務と無関係な侮辱・差別的発言を行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "納期遅延（天災など不可抗力によるもの）の連絡をした際、取引先が激昂して「どう責任をとるんだ！」と机を叩いて怒鳴り散らす。",
+                    "打合せの席で、自社の営業担当者を鋭い目付きで睨みつけ、大声で凄みながら一方的な契約変更を迫る。",
+                    "「俺は〇〇業界のトップとつながりがある」「親会社に言えば一発だぞ」など、自らの背景をほのめかして圧力をかける。",
+                    "自社に訪問してきた顧客や取引先が、終始腕組みをして高圧的な命令口調でスタッフをコントロールしようとする。",
+                    "クレームを申し立てるために、事前連絡なしで複数人で押し寄せ、本社の受付や応接室で大声を出し周囲を威嚇する。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "保証期間を大幅に過ぎた製品の故障に対し、「有名メーカーなのだから無償で新品に交換しろ」と理不尽に要求する。",
+                    "製品の不具合により予定が狂ったとして、製品代金をはるかに超える法外な迷惑料や慰謝料などの金銭を要求する。",
+                    "業界の標準的なリードタイムを無視し、「明日の朝までに試作品を100個納品しろ」といった実現不可能な納期を強要する。",
+                    "顧客側の過失による故障であるにもかかわらず、「設計ミスだ」と言い張り、開発責任者の更怠や処罰を要求する。",
+                    "自社の標準仕様で合意して受注したにもかかわらず、追加費用なしで大幅なカスタマイズや機能追加を無理やり要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "本社や営業所に苦情を言いに来訪し、一通りの説明と謝罪が終わっても「納得できない」と応接室に何時間も居座る。",
+                    "自社の非ではない内容（他社製品との相性問題など）で電話をかけてきて、こちらの説明を遮り数時間にわたり職員を電話口で拘束する。",
+                    "取引先の工場やオフィスに呼び出され、理不尽な叱責を数時間にわたって受け続け、帰るタイミングを与えられない。",
+                    "カスタマーサポートのチャットやメール問い合わせ窓口で、こちらが返信する間を与えず、連続で何十通ものメッセージを送り続け対応を独占する。",
+                    "修理訪問したスタッフを玄関先や作業場所で引き止め、「もっと詳しく調べろ」「責任者を呼べ」とその場から何時間も帰さない。"
+                ]}
+            ]
+        },
+        restaurant: {
+            name: "飲食店",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "満席で入店を断られたことに腹を立て、数日間にわたり毎日「なぜ入れなかったのか」と店に苦情の電話をかけ続ける。",
+                    "退店時の見送りがなかったという理由で、数日連続で来店しては同じスタッフを呼び出して謝罪を求める。",
+                    "過去に一度起計な注文ミスを理由に、来店するたびに「今日は間違えるなよ」としつこく同じ嫌みをスタッフに言い続ける。",
+                    "自らの勘違いによる予約日時の間違いを認めず、何度も電話や問い合わせフォームから店舗への抗議を繰り返す。",
+                    "料理の味付けが気に入らないと、一口食べるごとにスタッフをテーブルに呼びつけて細かな文句を言い続ける。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "料理の提供が遅れた際、フロアスタッフに対して「のろま」「辞めてしまえ」などの暴言を大声で浴びせる。",
+                    "接客に不満を持った客が、店長に対して「お前の店、営業できんようにしてやるからな」と脅迫する。",
+                    "グルメレビューサイトやSNSに、「この店は腐った食材を使っている」などと事実無根の悪質な嘘を書き込む。",
+                    "「納得のいく割引をしなければ、不衛生な店だとネットに動画を晒して炎上させる」とスタッフを脅す。",
+                    "オーダーミスを指摘した客が、他の客が見ている前で「誠意を見せるためにここで土下座しろ」と要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "特定のホールスタッフ（接客担当）を気に入り、注文にかこつけて個人の連絡先やプライベートの予定を執拗に聞き出す。",
+                    "配膳や片付けの際、スタッフの身体に故意に触れたり、卑猥な言葉をかけたりする。",
+                    "常連客がスタッフに対し、「どこに住んでいるのか」「何時に退勤するのか」など、業務に関係のない個人情報をしつこく探る。",
+                    "シフトを終えて退店した特定のスタッフを、店舗の周辺や最寄り駅まで待ち伏せして後をつける。",
+                    "外国籍のスタッフやアルバイトに対し、接客とは関係のない差別的な発言やからかいを行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "注文したメニューが品切れだと知らされ、激昂してメニュー表をテーブルに叩きつけたり大声で怒鳴ったりする。",
+                    "他の客との間で起きたトラブルを仲裁しようとした店長に対し、胸ぐらをつかむような勢いで顔を近づけて凄む。",
+                    "「俺はここのビルのオーナーを知っている」「バックに怖い人間がいる」など、自身の背景をほのめかして無理な要求を通そうとする。",
+                    "入店時から終始高圧的な命令口調や腕組みをした態度でスタッフを威嚇し、周囲の客を怖がらせる。",
+                    "金銭やサービスの要求を通すために、複数人の仲間でスタッフを取り囲み、大声で圧力をかける。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "料理をほとんど食べ終えた後になって、「口に合わないから代金は支払わない」と理不尽な無償化を要求する。",
+                    "料理に小さな髪の毛が混入していた際、新しい料理との交換だけでは納得せず、当日の飲食代全体の無料化や法外な迷惑料を要求する。",
+                    "メニューにない特別な調理方法や、アレルギー対応の範囲を超えた無理な個別メニューの作成を「客の言うことが聞けないのか」と強要する。",
+                    "予約時間を大幅に遅れて来店したにもかかわらず、「楽しみにしていた時間を台無しにされた」として交通費の弁償を要求する。",
+                    "「態度が生意気だ」という主観的な理由だけで、特定のアルバイトスタッフを今すぐクビにしろと要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "営業時間（ラストオーダー・閉店時間）を過ぎても「まだ話の途中だ」とテーブルに居座り、退店を拒んでスタッフを拘束する。",
+                    "会計時のトラブルについて店長が謝罪と説明を終えても納得せず、レジ前を占拠して何時間も抗議を続け、営業を妨害する。",
+                    "苦情の電話をかけてきて、店側が丁寧な謝罪と対応策を伝えても一方的に話し続け、数時間にわたり回線を占領する。",
+                    "混雑している時間帯にスタッフをテーブルに呼び止め、注文とは関係のない愚痴や世間話を延々と続けて他のテーブルへ行かせない。",
+                    "トラブルの対応中、別室への移動を促しても拒否し、他のお客様の迷惑になるフロアの真ん中で何時間もスタッフを立たせたままにする。"
+                ]}
+            ]
+        },
+        support: {
+            name: "障害者就労支援事業所",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "体調や通所ペースに合わせた個別の支援計画について合意しているにもかかわらず、毎日何度も電話をかけてきて同じ苦情や確認を繰り返す。",
+                    "職員のちょっとした注意やアドバイスを問題視し、何日にもわたって毎日事業所に足を運び、同じ説明と謝罪を執拗に求める。",
+                    "作業中に他の利用者とトラブルがあった際、事業所側の仲裁や対応に納得せず、毎日のようにスタッフを呼び出しては相手への処罰を執拗に問い詰める。",
+                    "利用者本人の利用期限や契約ルールについて規定通りであると伝えても納得せず、毎回の面談時に同じ抗議を執拗に繰り返す。",
+                    "特定のサービス管理責任者や支援員の対応に不満を持ち、その職員がシフトに入るたびに呼び出しては過去の不満を繰り返し指摘する。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮録・暴言等）", list: [
+                    "作業の進め方やルールを注意された際、支援員に対して「お前らは福祉のプロ失格だ」「事業所を潰してやる」などの暴言を大声で浴びせる。",
+                    "事業所内での軽微な体調不良やトラブルに対し、適切な対応をしたにもかかわらず「見捨てられた、虐待だ、自治体に訴えて指定取り消しにしてやる」と執拗に脅迫する。",
+                    "他の利用者や見学者もいる共有スペースで、「ここの職員は手際が悪く、利用者を放置している」と事実無根の中傷を言いふらす。",
+                    "「納得のいく対応をしなければ、事業所名と職員の顔写真をSNSやネットの掲示板に晒して炎上させる」と脅す。",
+                    "職員の対応に落ち度があったと言い張り、他の利用者が見ている前で「誠意を見せるためにここで土下座しろ」と要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "作業訓練や面談の際、故意に職員の身体（手や腰など）を触ったり、卑猥な言葉をかけたりする。",
+                    "特定の若い支援員を気に入り、業務に関係がないにもかかわらず連絡先（LINEなど）の交換やプライベートでのデートを執拗に誘う。",
+                    "担当のサービス管理責任者や支援員に対し、交際・結婚の有無や自宅の場所など、業務に一切関係のない私生活を根掘り葉掘り聞き出す。",
+                    "勤務時間を終えて帰宅しようとする特定の職員を、事業所の駐車場や最寄り駅で待ち伏せしたり、後をつけたりする。",
+                    "職員の容姿、年齢、性別などについて、就労支援サービスとは関係のない差別的な発言や侮蔑的なからかいを行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "自分の希望通りの作業や工賃（賃金）にならないことに腹を立て、事務所の机を激しく叩いてスタッフを威嚇する。",
+                    "事業所のルール（遅刻・欠勤の連絡方法など）を注意された際、職員を鋭い剣幕で睨みつけ、大声で怒鳴り散らして凄む。",
+                    "「俺は地元の有力者を知っている」「親会社（または関係機関）に言えば一発だぞ」など、自身の背景をほのめかして特別なVIP待遇を迫る。",
+                    "職員に対して常に腕組みをし、上から目線の命令口調や極めて高圧的な態度で無理な要求を通そうとする。",
+                    "苦情を訴えるために、親族を一度に複数人呼び寄せ、面談室や受付で職員を取り囲むようにして大声で圧力をかける。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "事業所で提供される標準的な訓練内容や作業に対し、「うちの子だけ特別なメニューを作れ」「付きっきりの担当をつけろ」と個別の過剰な対応を強く要求する。",
+                    "就職活動の選考に落ちた際、「事業所のサポートが足りないせいだ」として、他社への推薦や内定の保証を理不尽に要求する。",
+                    "本人の能力や作業実績を無視し、「もっと高い工賃（賃金）を支払え」「他のメンバーより優遇しろ」と不当な金銭的・待遇面での変更を迫る。",
+                    "福祉サービスのルール上、事業所職員が行うことができない私的な雑用（家族の買い物代行やプライベートの送迎など）を「融通を利かせろ」と強要する。",
+                    "「あの職員の顔が気に入らない」「態度が生意気だ」という主観的な理由だけで、特定の職員の解雇や担当からの即時交代を要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "面談室での苦情対応や定例の振り返りが終わっているにもかかわらず、「納得がいかない」と席を立たず、何時間も居座って職員の業務を妨げる。",
+                    "事業所の玄関口やロビーで大声で抗議を続け、他の利用者や見学者の迷惑になるため別室への移動を促しても、頑なにその場から動かない。",
+                    "事業所に苦情の電話をかけ、丁寧な説明や謝罪を終えて話を切り上げようとしても話を切らせず、数時間にわたり電話口で職員を拘束する。",
+                    "利用時間の終了（閉所時間）を迎えて退室を促されても、「まだ話し足りない」「これだけは聞いてくれ」と居室や廊下に夜遅くまで残る。",
+                    "相談事があるからと頻繁に職員を呼び止め、支援とは関係のない個人的な愚痴や世間話を延々と続けて帰さない。"
+                ]}
+            ]
+        },
+        construction: {
+            name: "建設業",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "工事の進捗や仕様について図面通りに説明しているにもかかわらず、納得せず毎日のように現場や事務所へ電話をかけて確認を求める。",
+                    "工事中の軽微なキズ（すでに補修・対応済みのもの）に対し、「手抜き工事だ」と何度も現場に足を運んで同じ苦情を繰り返す。",
+                    "取引先や元請の担当者が、些細な確認事項のために1日に何度も執拗にメールや電話を送り、即座の返答を強要する。",
+                    "事前に合意した工期やスケジュールに対し、「もっと早くできないのか」と打ち合わせのたびにしつこく変更を迫る。",
+                    "お客様相談窓口や営業の特定の担当者を指名し、過去に解決したはずのトラブルを持ち出しては何度も同じ非難を繰り返す。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "工事の遅れ（天候不良など不可抗力によるもの）に対し、現場監督に「現場から叩き出すぞ」「無能」などの暴言を大声で浴びせる。",
+                    "トラブル発生時、発注者が「今後の取引をすべて白紙にする」「違約金をがっぽり請求して会社を潰してやる」と過度に脅迫する。",
+                    "近隣住民が「あの工事のせいで家が傾いた」など、事実無根の悪質な噂や中傷を地域やネット上に言いふらす。",
+                    "「納得のいく対応をしなければ、工事現場の看板やスタッフの顔写真をSNSに晒して炎上させる」と脅す。",
+                    "自社に非がないケース（仕様通りの施工など）であるにもかかわらず、誠意を見せる証拠として現場で土下座を要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "打ち合わせや現場立ち会いの際、故意に女性設計士やスタッフの身体に触れたり、卑猥な言葉をかけたりする。",
+                    "取引先の担当者が、自社の営業・職人に対して、業務時間外の個人的な飲み会やデートを断りにくい立場で執拗に誘う。",
+                    "個人宅のリフォーム工事中に、訪問した職人や営業に対し、交際ステータスや家族構成など業務に関係のない私生活を根掘り葉掘り聞き出す。",
+                    "トラブル対応にあたった特定の現場責任者や担当者の自宅住所、個人のSNSアカウントをしつこく特定しようとする。",
+                    "現場で働く職人や作業員に対し、「学歴がないから泥にまみれて働いているんだ」といった業務と無関係な侮辱・差別的発言を行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "施工ミス（軽微なもの）の発覚時、施主や元請が激昂して事務所の机を激しく叩いたり、大声で怒鳴り散らしたりして威嚇する。",
+                    "工事説明会の席で、近隣住民がスタッフを鋭い剣幕で睨みつけ、大声で凄みながら一方的な工事中止を迫る。",
+                    "「俺は地元の有力者や議員を知っている」「バックに怖い人間がいる」など、自らの背景をほのめかして特別な配慮や値引きを迫る。",
+                    "現場を訪問した発注者が、終始腕組みをして高圧的な命令口調で職人やスタッフをコントロールしようとする。",
+                    "クレームを申し立てるために、事前連絡なしで複数人で事務所や現場に押し寄せ、大声を出して周囲を威嚇する。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "引き渡し後に発生した経年劣化（保証対象外）の不具合に対し、「欠陥住宅だから無償で全面リフォームしろ」と理不尽に要求する。",
+                    "工事の騒音や振動に対し、法的基準（受忍限度）を下回っているにもかかわらず、高額な慰謝料や迷惑料などの金銭を要求する。",
+                    "工期の短縮を無理に要求し、「明日の朝までに職人を10倍に増やして完成させろ」といった実現不可能なスケジュールを強要する。",
+                    "追加の工事や仕様変更を希望しておきながら、「事前の見積もりに入っていなかった」と言い張り、追加費用の支払いを拒絶する。",
+                    "「あの職人の態度が生意気だ」という主観的な理由だけで、特定の作業員を今すぐクビにするか、工事現場から排除しろと要求する。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "本社や現場事務所に苦情を言いに来訪し、一通りの説明と謝罪が終わっても「納得できない」と何時間も居座る。",
+                    "工事への不満から電話をかけてきて、こちらの説明を遮り「誠意が見られない」と数時間にわたり職員を電話口で拘束する。",
+                    "取引先のオフィスや工事現場のプレハブに呼び出され、理不尽な叱責を数時間にわたって受け続け、帰るタイミングを与えられない。",
+                    "工事現場の入り口や車両の通行ルートの前に立ち塞がり、大声で抗議を続けて何時間も工事車両の出入りを妨害（占拠）する。",
+                    "自宅の施工確認に来たスタッフを玄関先で引き止め、「もっと詳しく調べろ」「責任者をここに呼べ」とその場から何時間も帰さない。"
+                ]}
+            ]
+        },
+        car_sales: {
+            name: "自動車販売業",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "車両の仕様や構造上の特性を説明しても納得せず、毎日のように来店して同じ説明を要求し続ける。",
+                    "修理済みで安全に走行できる状態であるにもかかわらず、「まだ不具合があるはずだ」と毎日執拗に再点検を求める。",
+                    "車検や点検の予約枠がいっぱいだと伝えても、「何とかしろ」「融通を利かせろ」と何日にもわたり電話で執拗に迫る。",
+                    "修理や部品交換の見積もり内容に不満を持ち、その都度、担当者を変えては同じ苦情を執拗に繰り返す。",
+                    "すでに解決した過去のトラブルを持ち出し、来店するたびに蒸し返してスタッフを問い詰める。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "整備の待ち時間が長いことに腹を立て、受付やサービスフロントのスタッフに「役立たず」「クビにしろ」と暴言を浴びせる。",
+                    "修理内容に納得がいかない際、担当の整備士に対して「お前のせいで事故が起きたらどうするんだ、殺す気か」と脅迫する。",
+                    "ショールームの他の客がいる前で、「このディーラーは手抜き整備ばかりしている」と事実無根の中傷を言いふらす。",
+                    "「対応が悪いなら、整備ミスをSNSに拡散してディーラーの評判を地に落としてやる」と脅す。",
+                    "自社の過失ではないケース（他店での修理履歴など）でも、「誠意を見せろ」と店内で土下座を強要する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "特定の女性受付スタッフや営業担当を気に入り、点検の待ち時間などに個人的な連絡先やデートを執拗に誘う。",
+                    "車両の説明や整備の立ち会いの際、故意にスタッフの身体に触れたり、卑猥な言葉をかけたりする。",
+                    "担当の営業スタッフに対し、結婚の有無や自宅の住所、勤務先など、業務に一切関係のない私生活を根掘り葉掘り聞き出す。",
+                    "退勤後のスタッフを待ち伏せしたり、店舗周辺で後をつけたりするような付きまとい行為を行う。",
+                    "職員の容姿、年齢、性別などについて、カーライフの提案とは関係のない侮蔑的・差別的な発言を繰り返す。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "修理代金の請求や部品の交換費用に対し、激昂して机を叩いたり、カウンターを蹴ったりしてスタッフを威嚇する。",
+                    "整備ルール（車検の保安基準など）を注意された際、担当者を睨みつけ、大声で怒鳴り散らして威圧する。",
+                    "「俺は〇〇メーカーの役員と知り合いだ」「本社に言えばお前らの立場などすぐ終わる」と権力を背景に圧力をかける。",
+                    "スタッフに対して終始高圧的な態度や命令口調をとり、他の客の接客を中断させてまで自分だけに対応を独占しようとする。",
+                    "苦情を訴えるため、仲間を複数人引き連れて店内に押し寄せ、カウンターを囲むようにして大声で圧力をかける。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "保証期間を過ぎた部品の故障に対し、「有名ディーラーなのだから無料で交換しろ」と理不尽に要求する。",
+                    "修理期間中に代車が不足している際、「今すぐ高級車を用意しろ」と過剰な代車対応を執拗に迫る。",
+                    "違法改造（保安基準に適合しない部品）を、「客の要望だから何とかして車検を通せ」と強要する。",
+                    "「修理中の代車に少しキズがあった（または元からあったもの）」とし、修理代全額の免除や慰謝料を法外に要求する。",
+                    "「あの営業担当は挨拶が気に入らない」という主観的な理由だけで、担当者の即時交代や解雇を強硬に求める。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "点検・修理の説明が終わっても「納得できない」とショールームのソファに居座り、営業終了まで退店を拒否する。",
+                    "会計カウンターの前を占拠し、別室への移動を促しても頑なに動かず、他の客の会計や接客を妨害し続ける。",
+                    "電話で苦情を伝え、店舗側が解決策を提示しても「まだ終わっていない」と数時間にわたり電話口でスタッフを拘束する。",
+                    "整備工場に作業の進捗を直接見に行くと主張し、安全管理上の立ち入り禁止区域に立ち入ろうとしてスタッフを長時間引き止める。",
+                    "納車説明の際、車の性能とは関係のない個人的な不平不満を何時間も話し続け、スタッフをその場から帰らせない。"
+                ]}
+            ]
+        },
+        city_office: {
+            name: "市役所",
+            types: [
+                { title: "1. 継続的な（繰り返される）、執拗な（しつこい）言動", list: [
+                    "申請の却下や不支給の決定に対し、法律や条例に基づいた正しい説明を受けても納得せず、毎日のように窓口へ来て同じ抗議を繰り返す。",
+                    "自身の要望（地域の要望など）が通らないことに腹を立て、1日に何度も同じ内容のクレーム電話を執拗にかけてくる。",
+                    "軽微な手続きの遅れに対し、市側の謝罪と対応が終わった後も、担当者や上司に毎日進捗報告を求める電話をかけ続ける。",
+                    "すでに解決済みの過去のトラブルや不満を持ち出し、窓口を訪れるたびに同じ内容で職員を問い詰める。",
+                    "特定の職員を目の敵にし、その職員が窓口に出るたびに過去の対応の不手際を指摘して執拗に責め立てる。"
+                ]},
+                { title: "2. 精神的な攻撃（脅迫・中傷・名誉毀損・侮辱・暴言等）", list: [
+                    "窓口での待ち時間が長いことや手続きの複雑さに激昂し、職員に対して「税金泥棒」「給料分の仕事をしろ」などの暴言を大声で浴びせる。",
+                    "自分の思い通りの対応をしない職員に対し、「お前の名前を覚えたからな。覚悟しておけよ」「懲戒免職にしてやる」と脅迫する。",
+                    "他の市民がいるロビーで、「ここの職員はサボっている」「住民を騙そうとしている」と事実無根の中傷を大声で言いふらす。",
+                    "「納得のいく対応をしなければ、窓口の様子を撮影した動画や職員の実名をネットに晒して炎上させる」と脅す。",
+                    "市側の窓口対応に落ち度があったと言い張り、他の市民が見ている前で「誠意を見せるためにここで土下座しろ」と要求する。"
+                ]},
+                { title: "3. 明らかに業務内容と関係のない顧客等からの言動（セクハラ・プライバシー侵害等）", list: [
+                    "特定の若手職員を気に入り、窓口業務や相談業務に関係がないにもかかわらず、個人の連絡先やプライベートの予定を執拗に聞き出す。",
+                    "自宅への訪問調査や窓口での案内の際、治療や調査の必要性がないにもかかわらず、故意に職員の身体に触れたり卑猥な発言を行ったりする。",
+                    "担当の職員に対し、交際・結婚の有無や自宅の住所、過去の経歴など、業務に一切関係のない私生活を根掘り葉掘り聞き出す。",
+                    "退庁時間を終えて帰宅しようとする特定の職員を、役所の駐車場や最寄り駅で待ち伏せしたり、後をつけたりする。",
+                    "職員の容姿、年齢、性別、国籍などについて、行政サービスとは全く関係のない差別的な発言や侮蔑的なからかいを行う。"
+                ]},
+                { title: "4. 威圧的な言動", list: [
+                    "制度上の理由で減免や免除が認められないことに腹を立て、窓口のカウンターやアクリル板を激しく叩いて職員を威嚇する。",
+                    "役所のルール（開庁時間や提出期限など）を注意された際、職員を鋭い剣幕で睨みつけ、大声で怒鳴り散らして凄む。",
+                    "「俺は市長や地元の議員と親しい」「バックに強力な組織がいる」など、自らの背景をほのめかして特別なVIP待遇を迫る。",
+                    "窓口で職員に対して終始高圧的な命令口調や腕組みをした態度をとり、周囲の市民や職員を怖がらせる。",
+                    "自らの要求（行政への抗議など）を通すために、アポなしで複数人のグループで押し寄せ、執務室の手前や相談室で職員を取り囲んで大声を出す。"
+                ]},
+                { title: "5. 正当な理由のない過度な要求", list: [
+                    "法律や条例で一律に決まっている各種税金や手数料の支払いに対し、「高すぎるから安くしろ」「免除しろ」と理不尽な変更を迫る。",
+                    "行政の管轄外である私的なトラブル（近隣住民との相性や個人の金銭トラブルなど）に対し、「市役所が間に入って解決しろ」と強要する。",
+                    "規定の手続きや審査に必要な期間を無視し、「今すぐその場で許可を出せ」「今日中に決定しろ」と理不尽に迫る。",
+                    "自らの過失で期限を過ぎた申請に対し、「役所の案内が不親切だったせいだ」と言い張り、例外的な受理やペナルティの免除を要求する。",
+                    "「あの職員の態度が生意気だ」という主観的な理由だけで、特定の職員の免職や、担当からの即時更迭を強硬に求める。"
+                ]},
+                { title: "6. 拘束的な言動（不退去・長電話等）", list: [
+                    "窓口での説明や相談が終了しているにもかかわらず、「納得がいかない」と椅子に居座り続け、何時間も職員をその場に拘束する。",
+                    "役所のロビーやレジ前で大声で抗議を続け、他の市民の迷惑になるため別室への移動を促しても、頑なにその場から動かない（不退去）。",
+                    "役所に苦情の電話をかけ、丁寧な説明や謝罪を終えて話を切り上げようとしても話を切らせず、数時間にわたり回線を占領して職員を拘束する。",
+                    "閉庁時間（定時）を迎えて退庁を促されても、「まだ話の途中だ」「結論が出るまで帰らない」と窓口や相談室から退去を拒む。",
+                    "職員を自分の席やブースに呼び止め、行政とは関係のない個人的な不平不満や昔話を延々と続けて帰さない。"
+                ]}
+            ]
+        }
+    };
+
+    let currentTypeIndex = 0; 
+    let savedChoices = {
+        checked: {}, 
+        freeText: {} 
+    };
+
+    function togglePolicyInput() {
+        const type = document.querySelector('input[name="policy_type"]:checked').value;
+        document.getElementById('policy-custom-area').style.display = type === 'custom' ? 'block' : 'none';
+        document.getElementById('policy-general-area').style.display = type === 'general' ? 'block' : 'none';
+    }
+
+    function toggleSubjectInput() {
+        const subType = document.querySelector('input[name="subject_type"]:checked').value;
+        document.getElementById('subject-free-area').style.display = subType === 'free' ? 'block' : 'none';
+    }
+
+    function toggleScopeFree() {
+        const check = document.getElementById('scope_free_check').checked;
+        document.getElementById('scope-free-area').style.display = check ? 'block' : 'none';
+    }
+
+    function toggleContactFree() {
+        const type = document.querySelector('input[name="first_contact"]:checked').value;
+        document.getElementById('contact-free-area').style.display = type === 'free' ? 'block' : 'none';
+    }
+
+    function toggleReportFree() {
+        const check = document.getElementById('report_free_check').checked;
+        document.getElementById('report-free-area').style.display = check ? 'block' : 'none';
+    }
+
+    function toggleCriteriaFree() {
+        const check = document.getElementById('criteria_free_check').checked;
+        document.getElementById('criteria-free-area').style.display = check ? 'block' : 'none';
+    }
+
+    function renderTypeStep() {
+        const industry = document.querySelector('input[name="industry"]:checked').value;
+        const currentData = caseData[industry].types[currentTypeIndex];
+        
+        document.getElementById('type-navigation-indicator').textContent = `類型ステップ: ${currentTypeIndex + 1} / 6`;
+        document.getElementById('current-type-title').textContent = currentData.title;
+
+        const container = document.getElementById('case-selector-container');
+        container.innerHTML = '';
+        
+        const prevChecked = savedChoices.checked[currentTypeIndex] || [];
+        currentData.list.forEach((item, idx) => {
+            const isChecked = prevChecked.includes(item) ? 'checked' : '';
+            container.innerHTML += `<div class="case-item"><label><input type="checkbox" name="selected_cases" value="${item}" ${isChecked}> ${item}</label></div>`;
+        });
+
+        const prevFree = savedChoices.freeText[currentTypeIndex] || ["", "", "", "", ""];
+        const freeInputs = document.querySelectorAll('.free-case-input');
+        freeInputs.forEach((input, idx) => {
+            input.value = prevFree[idx] || "";
+        });
+    }
+
+    function saveCurrentTypeChoices() {
+        const checked = [];
+        document.querySelectorAll('input[name="selected_cases"]:checked').forEach(cb => {
+            checked.push(cb.value);
+        });
+        savedChoices.checked[currentTypeIndex] = checked;
+
+        const freeText = [];
+        document.querySelectorAll('.free-case-input').forEach(input => {
+            freeText.push(input.value.trim());
+        });
+        savedChoices.freeText[currentTypeIndex] = freeText;
+    }
+
+    function nextTypeStep() {
+        saveCurrentTypeChoices();
+        if (currentTypeIndex < 5) {
+            currentTypeIndex++;
+            renderTypeStep();
+            window.scrollTo(0, 0);
+        } else {
+            document.getElementById('step-4').classList.remove('active');
+            document.getElementById('step-5').classList.add('active'); // 4の次は、確実に5に進む
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function prevTypeStep() {
+        saveCurrentTypeChoices();
+        if (currentTypeIndex > 0) {
+            currentTypeIndex--;
+            renderTypeStep();
+            window.scrollTo(0, 0);
+        } else {
+            document.getElementById('step-4').classList.remove('active');
+            document.getElementById('step-3').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function nextStep(current) {
+        if (current === 3) {
+            currentTypeIndex = 0;
+            renderTypeStep();
+        }
+        
+        document.getElementById(`step-${current}`).classList.remove('active');
+        let next = current + 1;
+        document.getElementById(`step-${next}`).classList.add('active');
+        
+        if (current === 9) {
+            const finalContainer = document.getElementById('selected-case-final-container');
+            finalContainer.innerHTML = '';
+
+            let hasAnyCase = false;
+            for (let i = 0; i < 6; i++) {
+                const checkedList = savedChoices.checked[i] || [];
+                checkedList.forEach(val => {
+                    hasAnyCase = true;
+                    finalContainer.innerHTML += `<div class="case-item"><label><input type="checkbox" name="final_cases" value="${val}" checked> ${val}</label></div>`;
+                });
+
+                const freeList = savedChoices.freeText[i] || [];
+                freeList.forEach(val => {
+                    if (val !== "") {
+                        hasAnyCase = true;
+                        finalContainer.innerHTML += `<div class="case-item"><label><input type="checkbox" name="final_cases" value="[独自事例] ${val}" checked> [独自事例] ${val}</label></div>`;
+                    }
+                });
+            }
+
+            if (!hasAnyCase) {
+                finalContainer.innerHTML = '<p style="color:red;">※マニュアルに掲載する事例が一つも選択されていません。戻って各類型をチェックしてください。</p>';
+            }
+        }
+        window.scrollTo(0, 0);
+    }
+
+    function prevStep(current) {
+        if (current === 'result') {
+            document.getElementById('step-result').classList.remove('active');
+            document.getElementById('step-10').classList.add('active');
+            return;
+        }
+
+        document.getElementById(`step-${current}`).classList.remove('active');
+        
+        if (current === 5) {
+            // 質問5から戻る時は、事例選択(4)の最後の類型を表示
+            currentTypeIndex = 5;
+            document.getElementById('step-4').classList.add('active');
+            renderTypeStep();
+        } else {
+            let prev = current - 1;
+            document.getElementById(`step-${prev}`).classList.add('active');
+        }
+        window.scrollTo(0, 0);
+    }
+
+    function generateManual() {
+        let policyText = "";
+        const policyType = document.querySelector('input[name="policy_type"]:checked').value;
+        if(policyType === 'custom') {
+            policyText = document.getElementById('custom_policy_text').value || "（基本方針が未入力です）";
+        } else {
+            let subject = document.querySelector('input[name="subject_type"]:checked').value;
+            if(subject === 'free') {
+                subject = document.getElementById('free_subject_text').value || "お客様";
+            }
+            policyText = `私たちは${subject}に対して真摯に対応し、信頼や期待に応えることで、より高い満足を提供することを心掛けます。\n一方で、${subject}からの常識の範囲を超えた要求や言動の中には、従業員の人格を否定する言動、暴力等の従業員の尊厳を傷つけるものもあり、これらの行為は職場環境の悪化を招く、ゆゆしき問題です。\nわたしたちは、従業員の人権を尊重するため、これらの要求や言動に対しては、${subject}に対し、誠意をもって対応しつつも、毅然とした態度で対応します。\nもし、${subject}からこれらの行為を受けた際は、従業員が上長等に報告・相談することを推奨しており、相談があった際は組織的に対応します。`;
+        }
+
+        let scopes = [];
+        document.querySelectorAll('input[name="scope"]:checked').forEach(cb => {
+            if(cb.value === 'free') {
+                const text = document.getElementById('free_scope_text').value;
+                if(text) scopes.push(text);
+            } else {
+                scopes.push(cb.value);
+            }
+        });
+        const scopeText = `なお、本マニュアルは、${scopes.join('、')}に適用する。`;
+
+        let casesText = "【カスタマーハラスメントの具体的な類型・判断基準】\n";
+        let caseCounter = 1;
+        for (let i = 0; i < 6; i++) {
+            const checkedList = savedChoices.checked[i] || [];
+            checkedList.forEach(val => {
+                casesText += `${caseCounter++}. ${val}\n`;
+            });
+            const freeList = savedChoices.freeText[i] || [];
+            freeList.forEach(val => {
+                if (val !== "") {
+                    casesText += `${caseCounter++}. [独自事例] ${val}\n`;
+                }
+            });
+        }
+        if(caseCounter === 1) {
+            casesText += "（該当事例の選択なし）\n";
+        }
+
+        let initActionText = "【初期対応における具体的な対応方法】\n";
+        const finalCases = document.querySelectorAll('input[name="final_cases"]:checked');
+        if(finalCases.length > 0) {
+            finalCases.forEach(fc => {
+                initActionText += `■ 事例：${fc.value}\n   ⇒ 対応策：速やかに1次対応を行い、相手の主張を正確に記録に残す。理不尽な要求に対しては安易な妥協をせず、ルールに基づき段階的な組織対応（担当交代、複数名対応等）へ迅速に移行する。\n\n`;
+            });
+        } else {
+            initActionText += "（対応例に指定されたケースはありません）\n";
+        }
+
+        let flow1Items = [];
+        document.querySelectorAll('input[name="flow_step1"]:checked').forEach(cb => {
+            flow1Items.push(`     ・${cb.value}`);
+        });
+        let flow2Items = [];
+        document.querySelectorAll('input[name="flow_step2"]:checked').forEach(cb => {
+            flow2Items.push(`     ・${cb.value}`);
+        });
+
+        const l4_police = document.getElementById('level4_police').value;
+        const l5_police = document.getElementById('level5_police').value;
+
+        let flowText = `【組織対応の具体的ステップ・判断基準】
+
+[STEP 1] 一次対応（事案発生時の現場における基本行動）
+   現場担当者は不当な要求・悪質な言動に直面した場合、以下の手順を徹底する。
+${flow1Items.length > 0 ? flow1Items.join('\n') : '     ・（選択された手順はありません）'}
+
+[STEP 2] 二次対応（現場解決困難時の組織的・管理者対応）
+   事態が膠着、またはエスカレート（激昂・長時間化）の兆候をみせた場合、直ちに次のフェーズに移行する。
+${flow2Items.length > 0 ? flow2Items.join('\n') : '     ・（選択された手順はありません）'}
+
+[STEP 3] 重大事案・危機対応（組織防衛と法的措置）
+   行為がさらに過激化、あるいは犯罪の領域に達した場合は、安全確保および組織防衛を最優先し、以下の法的手段・警察連携を実行する。
+   ・レベル4相当（大声での威嚇、執拗な撮影、SNSへの投稿予告等）：
+     ⇒ ${l4_police}
+   ・レベル5相当（暴力、脅迫、不退去、犯罪行為等）：
+     ⇒ ${l5_police}`;
+
+        let skillsText = "【推奨する初期対応技法】\n";
+        document.querySelectorAll('input[name="skills"]:checked').forEach(cb => {
+            skillsText += `・${cb.parentNode.textContent.trim()}\n`;
+        });
+
+        let reports = [];
+        document.querySelectorAll('input[name="report_to"]:checked').forEach(cb => {
+            if(cb.value === 'free') {
+                const t = document.getElementById('free_report_text').value;
+                if(t) reports.push(t);
+            } else {
+                reports.push(cb.value);
+            }
+        });
+        
+        let firstContact = document.querySelector('input[name="first_contact"]:checked').value;
+        if(firstContact === 'free') firstContact = document.getElementById('free_contact_text').value || "指定窓口";
+
+        let criterias = [];
+        document.querySelectorAll('input[name="report_criteria"]:checked').forEach(cb => {
+            if(cb.value === 'free') {
+                const t = document.getElementById('free_criteria_text').value;
+                if(t) criterias.push(t);
+            } else {
+                criterias.push(cb.value);
+            }
+        });
+
+        let reportText = `【報告連絡体制】
+カスハラと思われる行為が発生した際、従業員はまず最初に「${firstContact}」に相談・報告を行ってください。
+その後、状況に応じて「${reports.join('、')}」へと速やかに情報を共有し、組織的な対応を仰ぎます。
+
+また、本社・本部へ迅速に報告を行う判断基準は以下の通りとします。
+${criterias.map(c => `・${c}`).join('\n')}`;
+
+        const finalManual = `==================================================
+カスタマーハラスメント対応マニュアル
+==================================================
+
+１．基本方針
+${policyText}
+
+２．適用範囲
+${scopeText}
+
+３．カスタマーハラスメントの類型・判断基準
+${casesText}
+
+４．初期対応の基本
+${initActionText}
+
+５．組織対応の基準（対応フロー）
+${flowText}
+
+６．対応の技術
+${skillsText}
+
+７．報告体制および本部報告基準
+${reportText}
+`;
+
+        document.getElementById('result-text').value = finalManual;
+        document.getElementById('step-10').classList.remove('active');
+        document.getElementById('step-result').classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function copyToClipboard() {
+        const copyText = document.getElementById("result-text");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        alert("マニュアルテキストをクリップボードにコピーしました！");
+    }
+</script>
+
+</body>
+</html>
